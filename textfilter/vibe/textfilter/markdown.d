@@ -881,7 +881,7 @@ private void writeMarkdownEscaped(R)(ref R dst, string ln, in LinkRef[string] li
 					put(dst, "<a href=\"");
 					if (is_email) filterHTMLAllEscape(dst, url);
 					else filterHTMLAttribEscape(dst, filterLink(url, false));
-					if (settings.flags & MarkdownFlags.userGeneratedContent) put(dst, ` rel="nofollow noopener"`);
+					if (settings.flags & MarkdownFlags.userGeneratedContent) put(dst, `" rel="nofollow noopener`);
 					put(dst, "\">");
 					if (is_email) filterHTMLAllEscape(dst, url[7 .. $]);
 					else filterHTMLEscape(dst, url, HTMLEscapeFlags.escapeMinimal);
